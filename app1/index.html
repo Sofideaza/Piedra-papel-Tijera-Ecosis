@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App 1</title>
+    <title>Players App - Piedra, Papel o Tijera</title>
     <link rel="stylesheet" href="styles.css">
     <link
         href="data:image/x-icon;base64,AAABAAEAEBAQAAEABAAoAQAAFgAAACgAAAAQAAAAIAAAAAEABAAAAAAAgAAAAAAAAAAAAAAAEAAAAAAAAAD//wAAKysrAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEREREREREREREREREREREREAAAAAAAAREQEREREREBERAQAAAAAQEREBAAAAABAREQEBEAEQEBERAQEQARAQEREBARABEBAREQEBEAEQEBERAQAAAAAQEREBAAAAABAREQEREREREBERAAAAAAAAEREREREREREREREREREREREAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
@@ -13,9 +13,32 @@
 
 <body>
     <div id="screen1">
-        <h2>Screen 1</h2>
+        <h2>Players App</h2>
         <button id="get-btn">Get users</button>
         <button id="change-screen-btn">Change screen on app 2</button>
+        
+        <!-- Sección del juego -->
+        <div style="margin-top: 30px; border-top: 2px solid #ccc; padding-top: 20px;">
+            <h3>Piedra, Papel o Tijera</h3>
+            
+            <div>
+                <input type="text" id="playerName" placeholder="Tu nombre">
+                <button id="join-btn">Unirse al juego</button>
+            </div>
+            
+            <div id="game-container" style="display:none; margin-top: 20px;">
+                <h4>Hola, <span id="current-player"></span></h4>
+                <p>Elige tu movimiento:</p>
+                <button class="choice-btn" data-choice="piedra">🪨 Piedra</button>
+                <button class="choice-btn" data-choice="papel">📄 Papel</button>
+                <button class="choice-btn" data-choice="tijera">✂️ Tijera</button>
+                
+                <div id="status" style="margin: 15px 0; padding: 10px; background: #f0f0f0;">
+                    Esperando que te unas al juego...
+                </div>
+                <div id="results"></div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
